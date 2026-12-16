@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Standards – BestWest</title>
+    <link rel="stylesheet" href="standards.css">
+</head>
+<body>
+<header class="std-header">
+    <a class="std-back" href="index.html">&larr; Camera</a>
+    <h1 id="stdTitle">Standards</h1>
+    <button id="stdSignOut" class="std-btn hidden">Sign out</button>
+</header>
+
+<!-- Sign-in / setup -->
+<main id="stdGate" class="std-gate">
+    <p id="stdGateMsg">Sign in with your Google account to open the Standard. Access is controlled by the Google Doc's sharing, so only people it is shared with can load it.</p>
+    <div id="stdSetup" class="hidden">
+        <p>One-off setup: paste the Google OAuth Client ID for this app.</p>
+        <input id="stdClientId" type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off">
+        <button id="stdSaveClientId" class="std-btn">Save</button>
+    </div>
+    <button id="stdSignIn" class="std-btn std-primary hidden">Sign in with Google</button>
+    <p id="stdError" class="std-error hidden"></p>
+</main>
+
+<!-- Viewer -->
+<div id="stdViewer" class="std-viewer hidden">
+    <div class="std-toolbar">
+        <button id="stdTocBtn" class="std-btn">Contents</button>
+        <input id="stdSearch" type="search" placeholder="Search the Standard…" autocomplete="off">
+        <button id="stdRefresh" class="std-btn" title="Reload latest version of the doc">&#x21BB;</button>
+    </div>
+    <div id="stdResults" class="std-results hidden"></div>
+    <nav id="stdToc" class="std-toc hidden"></nav>
+    <article id="stdDoc" class="std-doc"></article>
+</div>
+
+<script src="standards.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.stdGsiReady && window.stdGsiReady()"></script>
+</body>
+</html>
